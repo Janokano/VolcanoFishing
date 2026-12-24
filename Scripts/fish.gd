@@ -1,7 +1,9 @@
+class_name Fish
 extends CharacterBody2D
 
 
 var direction: int = 1
+var hooked: bool = false
 @export var speed: float
 @export var scale_range := Vector2(1,3.0)
 
@@ -16,6 +18,9 @@ func _ready() -> void:
 	scale = Vector2(scale_change, scale_change)
 
 func _physics_process(delta: float) -> void:
+	if hooked:
+		return
+	
 	if raycast_L.get_collider() is StaticBody2D or raycast_R.get_collider() is StaticBody2D:
 		swim_component.flip()
 	

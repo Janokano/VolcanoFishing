@@ -9,7 +9,7 @@ size = Vector2(28, 17)
 
 [node name="Fih" type="CharacterBody2D" unique_id=276340514 node_paths=PackedStringArray("swim_component", "raycast_L", "raycast_R", "sprite")]
 collision_layer = 2
-collision_mask = 0
+collision_mask = 2
 motion_mode = 1
 script = ExtResource("1_qasr3")
 swim_component = NodePath("DefaultSwimComponent")
@@ -27,10 +27,12 @@ texture = ExtResource("2_t5kdv")
 [node name="RayCastL" type="RayCast2D" parent="." unique_id=1734030968]
 position = Vector2(-15, 0)
 target_position = Vector2(-5, 0)
+collision_mask = 4
 
 [node name="RayCastR" type="RayCast2D" parent="." unique_id=1360548147]
 position = Vector2(15, 0)
 target_position = Vector2(5, 0)
+collision_mask = 4
 
 [node name="DefaultSwimComponent" type="Node" parent="." unique_id=804805035]
 script = ExtResource("3_t5kdv")
