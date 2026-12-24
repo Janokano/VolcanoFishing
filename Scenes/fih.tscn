@@ -2,76 +2,20 @@
 
 [ext_resource type="Script" uid="uid://c6dfrq8edkied" path="res://Scripts/fish.gd" id="1_qasr3"]
 [ext_resource type="Texture2D" uid="uid://ckxv576u7g3rs" path="res://Assets/fat_fih.png" id="2_t5kdv"]
+[ext_resource type="Script" uid="uid://b18ltlmd0p7le" path="res://Scripts/default_swim_component.gd" id="3_t5kdv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sspqc"]
 size = Vector2(28, 17)
 
-[sub_resource type="Animation" id="Animation_merlm"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:flip_h")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-
-[sub_resource type="Animation" id="Animation_geo5u"]
-resource_name = "new_animation"
-length = 4.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 2, 3, 4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(-100, 10), Vector2(0, -10), Vector2(100, 10), Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:flip_h")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1, 3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [false, true, false]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_yecdm"]
-_data = {
-&"RESET": SubResource("Animation_merlm"),
-&"new_animation": SubResource("Animation_geo5u")
-}
-
-[node name="Fih" type="CharacterBody2D" unique_id=276340514]
+[node name="Fih" type="CharacterBody2D" unique_id=276340514 node_paths=PackedStringArray("swim_component", "raycast_L", "raycast_R", "sprite")]
 collision_layer = 2
+collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_qasr3")
+swim_component = NodePath("DefaultSwimComponent")
+raycast_L = NodePath("RayCastL")
+raycast_R = NodePath("RayCastR")
+sprite = NodePath("Sprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1675889377]
 position = Vector2(0, -0.5)
@@ -80,6 +24,16 @@ shape = SubResource("RectangleShape2D_sspqc")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=50342077]
 texture = ExtResource("2_t5kdv")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=831606331]
-libraries/ = SubResource("AnimationLibrary_yecdm")
-autoplay = &"new_animation"
+[node name="RayCastL" type="RayCast2D" parent="." unique_id=1734030968]
+position = Vector2(-15, 0)
+target_position = Vector2(-5, 0)
+
+[node name="RayCastR" type="RayCast2D" parent="." unique_id=1360548147]
+position = Vector2(15, 0)
+target_position = Vector2(5, 0)
+
+[node name="DefaultSwimComponent" type="Node" parent="." unique_id=804805035]
+script = ExtResource("3_t5kdv")
+speed = 120.0
+y_speed_range = Vector2(-10, 10)
+travel_time_range = Vector2(20, 40)

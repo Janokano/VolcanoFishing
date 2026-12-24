@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxnsl00shjm28" path="res://Scripts/player.gd" id="1_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://ohqrvs2aiq25" path="res://Assets/Hok.png" id="2_vgqql"]
-[ext_resource type="Script" uid="uid://5yocuoe4kdpt" path="res://input_component.gd" id="3_fkybt"]
+[ext_resource type="Script" uid="uid://5yocuoe4kdpt" path="res://Scripts/input_component.gd" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://bdvcknrmdg7t6" path="res://Scripts/move_component.gd" id="4_vgqql"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3wgy"]
@@ -10,12 +10,11 @@ size = Vector2(21, 31)
 
 [node name="Player" type="CharacterBody2D" unique_id=353569200 node_paths=PackedStringArray("input_component", "move_component")]
 z_index = 1
+collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_6t5aa")
 input_component = NodePath("InputComponent")
 move_component = NodePath("MoveComponent")
-horizontal_speed = null
-vertical_speed = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=754941195]
 position = Vector2(-1.5, -0.5)
@@ -29,7 +28,7 @@ script = ExtResource("3_fkybt")
 
 [node name="MoveComponent" type="Node" parent="." unique_id=578704525]
 script = ExtResource("4_vgqql")
-h_acceleration = 30.0
-v_acceleration = 25.0
-friction = 20.0
+h_acceleration = 40.0
+v_acceleration = 60.0
+friction = 400.0
 gravity = 1.0
